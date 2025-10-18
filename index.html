@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Predator-Prey Fish Simulation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Left: canvas container where p5 will attach -->
+      <div id="canvas-wrap" class="canvas-container">
+        <!-- small static HUD element; p5 will also draw its own HUD -->
+        <div class="hud">Click to spawn prey • Space to reset predator</div>
+        <br />
+        <br />
+        <div id="sketch-holder"></div>
+      </div>
+
+      <!-- Right: rules panel with padding -->
+      <aside class="rules" aria-label="Simulation rules">
+        <h2>Simulation Rules</h2>
+        <p>
+          These rules describe how the fish behave in the predator–prey
+          simulation.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Predator (Big Fish)</strong>: Seeks the closest prey and
+            speeds up when near a target.
+          </li>
+          <li>
+            <strong>Prey (Small Fish)</strong>: Move randomly, avoid the
+            predator when within 150px, and run faster the closer the predator
+            is.
+          </li>
+          <li>
+            <strong>Collision</strong>: If the predator gets within ~20px of a
+            prey, that prey is removed ("caught").
+          </li>
+          <li>
+            <strong>Mouse interaction</strong>: Prey slightly avoid the mouse
+            pointer when the cursor is close.
+          </li>
+          <li>
+            <strong>Spawn</strong>: Click anywhere on the canvas to spawn a new
+            small fish at that position.
+          </li>
+          <li>
+            <strong>Reset</strong>: Press <code>Space</code> to reset the
+            predator to the canvas center.
+          </li>
+          <li>
+            <strong>Wrap-around world</strong>: Fish leaving one edge reappear
+            on the opposite edge (toroidal space).
+          </li>
+        </ul>
+
+        <div class="hint">
+          Tip: Try spawning many prey to watch predator behaviour change. Use
+          the rules list when writing your PDF or explaining motivated
+          behaviour.
+        </div>
+      </aside>
+    </div>
+    <!-- Load the p5.js library from CDN to handle graphics & animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+
+    <!-- Utilities -->
+    <script src="utils/environment.js"></script>
+    <script src="utils/fishShapes.js"></script>
+    <script src="utils/helpers.js"></script>
+    <script src="utils/hud.js"></script>
+
+    <!-- Entities -->
+    <script src="entities/Particle.js"></script>
+    <script src="entities/Agent.js"></script>
+    <script src="entities/Crab.js"></script>
+    <script src="entities/Shell.js"></script>
+
+    <!-- Main Sketch -->
+    <script src="sketch.js"></script>
+  </body>
+</html>

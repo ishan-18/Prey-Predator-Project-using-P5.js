@@ -1,0 +1,122 @@
+:root {
+  --bg: #0f1724;
+  --panel: rgba(255, 255, 255, 0.04);
+  --accent: #36b3ff;
+  --text: #e6eef8;
+  --muted: #9fb0c8;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #071227 0%, #071a2b 100%);
+  color: var(--text);
+}
+
+/* Main horizontal layout: canvas left, rules right */
+.container {
+  display: flex;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 18px;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+/* Canvas box that p5 will attach to */
+.canvas-container {
+  flex: 1 1 auto; /* fills remaining space */
+  background: linear-gradient(
+    180deg,
+    rgba(8, 18, 32, 0.4),
+    rgba(6, 14, 25, 0.2)
+  );
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+}
+
+/* Right-side rules panel */
+.rules {
+  width: 320px;
+  max-width: 36%;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 12px; /* <- padding as requested */
+  box-sizing: border-box;
+  color: var(--text);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rules h2 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  color: var(--accent);
+  letter-spacing: 0.2px;
+}
+
+.rules p {
+  margin: 0 0 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.rules ul {
+  margin: 8px 0 0 18px;
+  padding: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.rules li {
+  margin-bottom: 8px;
+}
+
+/* action hint at bottom */
+.rules .hint {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Responsive: stack vertically on small screens */
+@media (max-width: 880px) {
+  .container {
+    flex-direction: column-reverse; /* rules on top or bottom? keep rules below canvas */
+    padding: 12px;
+  }
+  .rules {
+    width: 100%;
+    max-width: 100%;
+  }
+  .canvas-container {
+    min-height: 460px;
+  }
+}
+
+/* small HUD override to sit inside canvas container */
+.hud {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: rgba(0, 0, 0, 0.18);
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
